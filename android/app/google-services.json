@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "486002307661",
+    "project_id": "ludo-snake-ad05e",
+    "storage_bucket": "ludo-snake-ad05e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:486002307661:android:28a70006e540dd2bfc6204",
+        "android_client_info": {
+          "package_name": "com.avijit.ludosnakes"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "486002307661-3s7n963ickn51ptrmbfkk1nvak7ekopb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.avijit.ludosnakes",
+            "certificate_hash": "96ecee141836110164c476ce6023f3e004d82d54"
+          }
+        },
+        {
+          "client_id": "486002307661-a6h7dmn1knpf290mf5ic4ckiacp4ibuk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.avijit.ludosnakes",
+            "certificate_hash": "60faed4812c7b3157d66727ba4c8357f8476c6e9"
+          }
+        },
+        {
+          "client_id": "486002307661-lmqs5t1pvj8fcmhsi7ngchtln19ppjsj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCX8yL4XqLf877wLTwJj6-amHHfLHvUwSA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "486002307661-lmqs5t1pvj8fcmhsi7ngchtln19ppjsj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

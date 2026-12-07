@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fill these from developers.facebook.com > your app > Settings.
+         App ID: Settings > Basic.  Client token: Settings > Advanced > Security.
+         fb_login_protocol_scheme must be "fb" + the App ID. -->
+    <string name="facebook_app_id" translatable="false">000000000000000</string>
+    <string name="facebook_client_token" translatable="false">REPLACE_WITH_CLIENT_TOKEN</string>
+    <string name="fb_login_protocol_scheme" translatable="false">fb000000000000000</string>
+</resources>

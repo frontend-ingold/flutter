@@ -1,0 +1,1 @@
+{"firestore":{"rules":"firestore.rules"},"flutter":{"platforms":{"android":{"default":{"projectId":"ludo-snake-ad05e","appId":"1:486002307661:android:28a70006e540dd2bfc6204","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"ludo-snake-ad05e","configurations":{"android":"1:486002307661:android:28a70006e540dd2bfc6204"}}}}}}
