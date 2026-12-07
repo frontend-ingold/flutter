@@ -39,89 +39,131 @@ class ResultScreen extends StatelessWidget {
             children: [
               const Positioned.fill(child: Confetti()),
               SafeArea(
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        TweenAnimationBuilder<double>(
-                          tween: Tween(begin: 0, end: 1),
-                          duration: const Duration(milliseconds: 900),
-                          curve: Curves.elasticOut,
-                          builder: (context, v, child) =>
-                              Transform.scale(scale: v, child: child),
-                          child: const Text('🏆', style: TextStyle(fontSize: 96)),
-                        ),
-                        const SizedBox(height: 8),
-                        Container(
-                          width: 110,
-                          height: 110,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: const Color(0xFF1E1A33),
-                            border: Border.all(color: color, width: 5),
-                            boxShadow: [
-                              BoxShadow(
-                                  color: color.withValues(alpha: .7),
-                                  blurRadius: 28,
-                                  spreadRadius: 3),
-                            ],
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    // Short phones: shrink the trophy/avatar, and scroll if
+                    // the rank card + buttons still do not fit.
+                    final compact = box.maxHeight < 700;
+                    return SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: box.maxHeight),
+                        child: Center(
+                          child: Padding(
+                            padding: EdgeInsets.all(compact ? 16 : 24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                TweenAnimationBuilder<double>(
+                                  tween: Tween(begin: 0, end: 1),
+                                  duration: const Duration(milliseconds: 900),
+                                  curve: Curves.elasticOut,
+                                  builder: (context, v, child) =>
+                                      Transform.scale(scale: v, child: child),
+                                  child: Text(
+                                    '🏆',
+                                    style: TextStyle(
+                                      fontSize: compact ? 56 : 96,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Container(
+                                  width: compact ? 84 : 110,
+                                  height: compact ? 84 : 110,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: const Color(0xFF1E1A33),
+                                    border: Border.all(color: color, width: 5),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: color.withValues(alpha: .7),
+                                        blurRadius: 28,
+                                        spreadRadius: 3,
+                                      ),
+                                    ],
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: AvatarView(
+                                    avatar,
+                                    size: compact ? 76 : 100,
+                                  ),
+                                ),
+                                SizedBox(height: compact ? 10 : 18),
+                                const Text(
+                                  'WINNER',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    letterSpacing: 6,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.amber,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  name,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 34,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  detail,
+                                  style: const TextStyle(color: Colors.white60),
+                                ),
+                                if (rank != null) ...[
+                                  SizedBox(height: compact ? 12 : 18),
+                                  RankChangeCard(change: rank!),
+                                ],
+                                SizedBox(height: compact ? 16 : 28),
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 54,
+                                  child: FilledButton.icon(
+                                    onPressed: () {
+                                      Fx.tap();
+                                      Navigator.pop(
+                                        context,
+                                        ResultChoice.playAgain,
+                                      );
+                                    },
+                                    icon: const Icon(Icons.replay),
+                                    label: const Text(
+                                      'Play again',
+                                      style: TextStyle(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 50,
+                                  child: OutlinedButton.icon(
+                                    onPressed: () {
+                                      Fx.tap();
+                                      Navigator.pop(context, ResultChoice.home);
+                                    },
+                                    icon: const Icon(Icons.home_rounded),
+                                    label: const Text(
+                                      'Home',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                          alignment: Alignment.center,
-                          child: AvatarView(avatar, size: 100),
                         ),
-                        const SizedBox(height: 18),
-                        const Text('WINNER',
-                            style: TextStyle(
-                                fontSize: 16,
-                                letterSpacing: 6,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.amber)),
-                        const SizedBox(height: 4),
-                        Text(name,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontSize: 34, fontWeight: FontWeight.w900)),
-                        const SizedBox(height: 4),
-                        Text(detail, style: const TextStyle(color: Colors.white60)),
-                        if (rank != null) ...[
-                          const SizedBox(height: 18),
-                          RankChangeCard(change: rank!),
-                        ],
-                        const SizedBox(height: 28),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 54,
-                          child: FilledButton.icon(
-                            onPressed: () {
-                              Fx.tap();
-                              Navigator.pop(context, ResultChoice.playAgain);
-                            },
-                            icon: const Icon(Icons.replay),
-                            label: const Text('Play again',
-                                style: TextStyle(
-                                    fontSize: 17, fontWeight: FontWeight.w800)),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: OutlinedButton.icon(
-                            onPressed: () {
-                              Fx.tap();
-                              Navigator.pop(context, ResultChoice.home);
-                            },
-                            icon: const Icon(Icons.home_rounded),
-                            label: const Text('Home',
-                                style: TextStyle(
-                                    fontSize: 16, fontWeight: FontWeight.w700)),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ],
@@ -176,41 +218,59 @@ class _RankChangeCardState extends State<RankChangeCard> {
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(
-                  'PROMOTED to ${t.name}!${c.gems > 0 ? '  +${c.gems} gems' : ''}',
-                  style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      color: t.color,
-                      letterSpacing: 1)),
+                'PROMOTED to ${t.name}!${c.gems > 0 ? '  +${c.gems} gems' : ''}',
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: t.color,
+                  letterSpacing: 1,
+                ),
+              ),
             )
           else if (c.demoted)
             const Padding(
               padding: EdgeInsets.only(bottom: 6),
-              child: Text('Dropped a tier',
-                  style: TextStyle(
-                      fontWeight: FontWeight.w800, color: Colors.white60)),
+              child: Text(
+                'Dropped a tier',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white60,
+                ),
+              ),
             ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(t.emoji, style: const TextStyle(fontSize: 30)),
-              const SizedBox(width: 10),
-              Text(t.name,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(t.emoji, style: const TextStyle(fontSize: 30)),
+                const SizedBox(width: 10),
+                Text(
+                  t.name,
                   style: const TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.w900)),
-              const SizedBox(width: 14),
-              Text(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Text(
                   c.delta == 0
                       ? '0 RP'
                       : '${up ? '+' : '-'}${c.delta.abs()} RP',
                   style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w900,
-                      color: up ? Colors.greenAccent : Colors.redAccent)),
-            ],
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                    color: up ? Colors.greenAccent : Colors.redAccent,
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 10),
           TweenAnimationBuilder<double>(
-            tween: Tween(begin: tierProgress(c.before), end: tierProgress(c.after)),
+            tween: Tween(
+              begin: tierProgress(c.before),
+              end: tierProgress(c.after),
+            ),
             duration: const Duration(milliseconds: 900),
             curve: Curves.easeOutCubic,
             builder: (context, v, _) => ClipRRect(
@@ -225,17 +285,22 @@ class _RankChangeCardState extends State<RankChangeCard> {
           ),
           const SizedBox(height: 6),
           Text(
-              next == null
-                  ? '${c.after} RP  •  top rank'
-                  : '${c.after} / ${next.minRp} RP to ${next.name}',
-              style: const TextStyle(color: Colors.white60, fontSize: 12)),
+            next == null
+                ? '${c.after} RP  •  top rank'
+                : '${c.after} / ${next.minRp} RP to ${next.name}',
+            style: const TextStyle(color: Colors.white60, fontSize: 12),
+          ),
           for (final n in c.notes)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(n,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w800, color: Colors.amber)),
+              child: Text(
+                n,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: Colors.amber,
+                ),
+              ),
             ),
         ],
       ),

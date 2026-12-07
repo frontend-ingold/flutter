@@ -4,10 +4,18 @@ import '../core/app_state.dart';
 
 /// In-game header: back, title, sound and vibration toggles.
 class GameTopBar extends StatelessWidget {
-  const GameTopBar({super.key, required this.title, required this.onBack});
+  const GameTopBar({
+    super.key,
+    required this.title,
+    required this.onBack,
+    this.actions = const [],
+  });
 
   final String title;
   final VoidCallback onBack;
+
+  /// Extra buttons (e.g. emoji reactions online), shown before sound/vibration.
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +37,7 @@ class GameTopBar extends StatelessWidget {
                         fontSize: 20, fontWeight: FontWeight.w900)),
               ),
             ),
+            ...actions,
             IconButton(
               icon: Icon(appState.sound ? Icons.volume_up : Icons.volume_off),
               onPressed: () => appState.setSound(!appState.sound),

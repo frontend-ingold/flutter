@@ -718,6 +718,15 @@ abstract class OnlineGameState<T extends OnlineGameScreen> extends State<T> {
                     GameTopBar(
                       title: '$title · ${widget.code}',
                       onBack: _tryLeave,
+                      actions: [
+                        // In the top bar: a floating button in the corner sat
+                        // on top of the bottom-right player's name and avatar.
+                        IconButton(
+                          tooltip: 'Send a reaction',
+                          onPressed: _openReactions,
+                          icon: const Text('😊', style: TextStyle(fontSize: 22)),
+                        ),
+                      ],
                     ),
                     Expanded(
                       child: GameTable(
@@ -756,25 +765,10 @@ abstract class OnlineGameState<T extends OnlineGameScreen> extends State<T> {
                 ),
               ),
             ),
-            // Emoji button.
-            Positioned(
-              right: 12,
-              bottom: 12,
-              child: SafeArea(
-                child: FloatingActionButton.small(
-                  heroTag: 'react',
-                  backgroundColor: const Color(0xFF3B2A8F),
-                  onPressed: _openReactions,
-                  child: const Text('😊', style: TextStyle(fontSize: 22)),
-                ),
-              ),
-            ),
-            // Incoming reaction.
+            // Incoming reaction: over the middle of the board, not over the
+            // players' avatars and names in the corners.
             if (_reaction != null)
-              Positioned(
-                top: 96,
-                left: 0,
-                right: 0,
+              Positioned.fill(
                 child: IgnorePointer(
                   child: Center(
                     child: Container(
