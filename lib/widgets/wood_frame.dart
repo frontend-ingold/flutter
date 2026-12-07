@@ -75,7 +75,15 @@ class TableBackground extends StatelessWidget {
             stops: const [0, .6, 1],
           ),
         ),
-        child: child,
+        // The background fills the whole screen (behind the system bars), but
+        // content keeps clear of the bottom navigation / gesture bar. Pages
+        // that already use SafeArea are not padded twice.
+        child: SafeArea(
+          top: false,
+          left: false,
+          right: false,
+          child: child,
+        ),
       ),
     );
   }

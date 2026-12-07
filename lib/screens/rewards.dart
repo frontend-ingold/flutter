@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
+import '../core/fx.dart';
 
 /// Coin + gem balances shown at the top of the home screen.
 class CurrencyBar extends StatelessWidget {
@@ -99,8 +100,22 @@ class _SpinDialogState extends State<_SpinDialog>
     _from = 0;
     _to = 2 * pi * 5 + (2 * pi - (idx + .5) * seg);
     setState(() => _spinning = true);
+    var lastSeg = -1;
+    void ticker() {
+      final angle = _to * Curves.easeOutCubic.transform(_c.value);
+      final s = (angle / seg).floor();
+      if (s != lastSeg) {
+        lastSeg = s;
+        Fx.play(Sfx.tap);
+        Fx.tick();
+      }
+    }
+
+    _c.addListener(ticker);
     await _c.forward(from: 0);
+    _c.removeListener(ticker);
     final p = _prizes[idx];
+    Fx.reward();
     appState.markSpun();
     appState.addCoins(p.coins);
     appState.addGems(p.gems);

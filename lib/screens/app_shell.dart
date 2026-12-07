@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/fx.dart';
 import '../core/invite.dart';
 import '../core/reminder_service.dart';
 import '../widgets/wood_frame.dart';
@@ -58,7 +59,10 @@ class _AppShellState extends State<AppShell> {
       bottomNavigationBar: NavigationBar(
         backgroundColor: const Color(0xFF130E2C),
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        onDestinationSelected: (i) {
+          if (i != _index) Fx.tap();
+          setState(() => _index = i);
+        },
         destinations: const [
           NavigationDestination(
               icon: Icon(Icons.casino_outlined),

@@ -78,8 +78,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         fontSize: 24,
                         fontWeight: FontWeight.w900,
                         color: Colors.white)),
-        label: Text(google ? 'Continue with Google' : 'Continue with Facebook',
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+        label: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+              google ? 'Continue with Google' : 'Continue with Facebook',
+              maxLines: 1,
+              style:
+                  const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+        ),
       ),
     );
   }
@@ -206,13 +212,19 @@ class _Perk extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Column(
-        children: [
-          Icon(icon, color: Colors.lightBlueAccent, size: 30),
-          const SizedBox(height: 4),
-          Text(text,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-        ],
+  Widget build(BuildContext context) => Expanded(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            children: [
+              Icon(icon, color: Colors.lightBlueAccent, size: 30),
+              const SizedBox(height: 4),
+              Text(text,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w700)),
+            ],
+          ),
+        ),
       );
 }

@@ -326,8 +326,12 @@ abstract class OnlineGameState<T extends OnlineGameScreen> extends State<T> {
 
   // --- countdown ring -------------------------------------------------------------
 
+  int _lastWarn = 99;
+
   void _startRing() {
     _stopRing();
+    _lastWarn = 99;
+    if (myTurn) Fx.play(Sfx.turn);
     if (!alive) return;
     final start = DateTime.now();
     _timeLeft.value = 1;
@@ -342,6 +346,12 @@ abstract class OnlineGameState<T extends OnlineGameScreen> extends State<T> {
         _ring?.cancel();
       } else {
         _timeLeft.value = f;
+        final left = (f * turnSeconds).ceil();
+        if (myTurn && left <= 3 && left != _lastWarn) {
+          _lastWarn = left;
+          Fx.play(Sfx.warn);
+          Fx.tick();
+        }
       }
     });
   }

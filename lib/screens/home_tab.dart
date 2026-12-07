@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
+import '../core/fx.dart';
 import '../core/palette.dart';
 import '../games/ludo/ludo_board.dart';
 import '../models/player_setup.dart';
@@ -19,13 +20,16 @@ class HomeTab extends StatelessWidget {
 
   final VoidCallback onOpenProfile;
 
-  void _push(BuildContext context, Widget w) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
+  void _push(BuildContext context, Widget w) {
+    Fx.tap();
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
+  }
 
   void _go(BuildContext context, GameKind kind, PlayMode mode) =>
       _push(context, SetupScreen(kind: kind, mode: mode));
 
   void _snakes(BuildContext context) {
+    Fx.tap();
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFF0E2A66),
@@ -110,17 +114,19 @@ class HomeTab extends StatelessWidget {
                       ),
                     ),
                   ),
-                  CurrencyBar(onTap: () => _push(context, const ShopScreen())),
-                  IconButton(
-                    tooltip: 'Daily spin',
-                    icon: Icon(
-                      Icons.casino,
-                      color: appState.canSpin ? Colors.amber : Colors.white54,
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: CurrencyBar(
+                          onTap: () => _push(context, const ShopScreen())),
                     ),
-                    onPressed: () => showDailySpin(context),
                   ),
                   IconButton(
-                    tooltip: 'Rewards',
+                    tooltip: 'Daily rewards & spin',
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.all(6),
+                    constraints:
+                        const BoxConstraints(minWidth: 40, minHeight: 40),
                     icon: Badge(
                       isLabelVisible: appState.hasRewardWaiting,
                       smallSize: 10,
@@ -206,21 +212,24 @@ class HomeTab extends StatelessWidget {
                   ],
                 ),
                 alignment: Alignment.center,
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text('👑', style: TextStyle(fontSize: 28)),
-                    SizedBox(width: 10),
-                    Text(
-                      'TOURNAMENT',
-                      style: TextStyle(
-                        color: Color(0xFF3A1F00),
-                        fontSize: 26,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1.5,
+                child: const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('👑', style: TextStyle(fontSize: 28)),
+                      SizedBox(width: 10),
+                      Text(
+                        'TOURNAMENT',
+                        style: TextStyle(
+                          color: Color(0xFF3A1F00),
+                          fontSize: 26,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.5,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -229,7 +238,7 @@ class HomeTab extends StatelessWidget {
               children: [
                 Expanded(
                   child: _Small(
-                    label: 'SNAKES & LADDERS',
+                    label: 'SNAKES &\nLADDERS',
                     emoji: '🐍',
                     onTap: () => _snakes(context),
                   ),
@@ -245,7 +254,7 @@ class HomeTab extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: _Small(
-                    label: 'HOW TO PLAY',
+                    label: 'HOW TO\nPLAY',
                     emoji: '❓',
                     onTap: () => _push(context, const HowToPlayScreen()),
                   ),
@@ -388,17 +397,22 @@ class _Small extends StatelessWidget {
             width: 2,
           ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(emoji, style: const TextStyle(fontSize: 26)),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900),
-            ),
-          ],
+        // Scales down instead of overflowing on small screens / big fonts.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(emoji, style: const TextStyle(fontSize: 26)),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style:
+                    const TextStyle(fontSize: 11, fontWeight: FontWeight.w900),
+              ),
+            ],
+          ),
         ),
       ),
     );

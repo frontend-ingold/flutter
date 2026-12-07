@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/fx.dart';
+
 /// A tappable 3D-looking die. While [rolling] it tumbles through random faces.
 class DiceView extends StatefulWidget {
   const DiceView({
@@ -55,6 +57,10 @@ class _DiceViewState extends State<DiceView>
   @override
   void didUpdateWidget(covariant DiceView old) {
     super.didUpdateWidget(old);
+    if (old.rolling && !widget.rolling && widget.value == 6) {
+      Fx.play(Sfx.six);
+      Fx.bump();
+    }
     if (!widget.rolling && widget.value != null) {
       _shown = widget.value!;
       _angle = 0;

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
+import '../core/fx.dart';
 import '../core/invite.dart';
 import '../core/reminder_service.dart';
 import 'how_to_play_screen.dart';
@@ -26,7 +27,10 @@ class SettingsTab extends StatelessWidget {
               secondary: const Icon(Icons.volume_up),
               title: const Text('Sound effects'),
               value: appState.sound,
-              onChanged: appState.setSound,
+              onChanged: (v) {
+                appState.setSound(v);
+                if (v) Fx.play(Sfx.coin); // preview
+              },
             ),
             const Divider(height: 1),
             SwitchListTile(
@@ -52,7 +56,10 @@ class SettingsTab extends StatelessWidget {
               secondary: const Icon(Icons.vibration),
               title: const Text('Vibration'),
               value: appState.vibration,
-              onChanged: appState.setVibration,
+              onChanged: (v) {
+                appState.setVibration(v);
+                if (v) Fx.thud(); // preview
+              },
             ),
           ]),
           const SizedBox(height: 14),

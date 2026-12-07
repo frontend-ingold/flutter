@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
+import '../core/fx.dart';
 import '../core/themes.dart';
 import '../widgets/wood_frame.dart';
 import 'rewards.dart';
@@ -13,10 +14,13 @@ class InventoryScreen extends StatelessWidget {
     final m = ScaffoldMessenger.of(context);
     if (appState.ownsTheme(t.id)) {
       appState.equipTheme(t.id);
+      Fx.tap();
       m.showSnackBar(SnackBar(content: Text('${t.name} theme equipped')));
     } else if (appState.buyTheme(t)) {
+      Fx.reward();
       m.showSnackBar(SnackBar(content: Text('Bought ${t.name} theme!')));
     } else {
+      Fx.error();
       m.showSnackBar(const SnackBar(content: Text('Not enough coins')));
     }
   }

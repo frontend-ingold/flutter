@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/fx.dart';
 import '../core/palette.dart';
 import '../core/rank.dart';
 import '../widgets/avatar_view.dart';
@@ -93,8 +94,10 @@ class ResultScreen extends StatelessWidget {
                           width: double.infinity,
                           height: 54,
                           child: FilledButton.icon(
-                            onPressed: () =>
-                                Navigator.pop(context, ResultChoice.playAgain),
+                            onPressed: () {
+                              Fx.tap();
+                              Navigator.pop(context, ResultChoice.playAgain);
+                            },
                             icon: const Icon(Icons.replay),
                             label: const Text('Play again',
                                 style: TextStyle(
@@ -106,8 +109,10 @@ class ResultScreen extends StatelessWidget {
                           width: double.infinity,
                           height: 50,
                           child: OutlinedButton.icon(
-                            onPressed: () =>
-                                Navigator.pop(context, ResultChoice.home),
+                            onPressed: () {
+                              Fx.tap();
+                              Navigator.pop(context, ResultChoice.home);
+                            },
                             icon: const Icon(Icons.home_rounded),
                             label: const Text('Home',
                                 style: TextStyle(
@@ -128,13 +133,30 @@ class ResultScreen extends StatelessWidget {
 }
 
 /// "+20 RP" with the tier and progress bar; announces promotions.
-class RankChangeCard extends StatelessWidget {
+class RankChangeCard extends StatefulWidget {
   const RankChangeCard({super.key, required this.change});
   final RankChange change;
 
   @override
+  State<RankChangeCard> createState() => _RankChangeCardState();
+}
+
+class _RankChangeCardState extends State<RankChangeCard> {
+  @override
+  void initState() {
+    super.initState();
+    final c = widget.change;
+    // After the win jingle: celebrate promotions, level-ups and achievements.
+    if (c.promoted || c.notes.isNotEmpty) {
+      Future<void>.delayed(const Duration(milliseconds: 1300), () {
+        if (mounted) Fx.celebrate();
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final c = change;
+    final c = widget.change;
     final t = c.tierAfter;
     final up = c.delta >= 0;
     final next = tierIndexFor(c.after) + 1 < rankTiers.length

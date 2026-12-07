@@ -409,7 +409,8 @@ class AppState extends ChangeNotifier {
       ].length;
 
   /// Something to collect on the rewards screen (streak or missions).
-  bool get hasRewardWaiting => canClaimStreak || missionsToCollect > 0;
+  bool get hasRewardWaiting =>
+      canClaimStreak || canSpin || missionsToCollect > 0;
 
   /// Returns a message, or null if it can't be collected.
   String? claimMission(Mission m) {

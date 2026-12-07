@@ -25,7 +25,7 @@ void main() {
     await _bootToHome(tester);
     expect(find.text('COMPUTER'), findsOneWidget);
     expect(find.text('TOURNAMENT'), findsOneWidget);
-    expect(find.text('SNAKES & LADDERS'), findsOneWidget);
+    expect(find.textContaining('SNAKES &'), findsOneWidget);
   });
 
   testWidgets('home -> setup -> Ludo shows players and dice', (tester) async {
@@ -43,7 +43,7 @@ void main() {
 
   testWidgets('Snakes & Ladders screen opens', (tester) async {
     await _bootToHome(tester);
-    await tester.tap(find.text('SNAKES & LADDERS'));
+    await tester.tap(find.textContaining('SNAKES &'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('With friends'));
     await tester.pumpAndSettle();
@@ -60,7 +60,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await _bootToHome(tester);
-    await tester.tap(find.text('SNAKES & LADDERS'));
+    await tester.tap(find.textContaining('SNAKES &'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('With friends'));
     await tester.pumpAndSettle();

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
+import '../core/fx.dart';
 import '../core/palette.dart';
 import '../games/ludo/ludo_engine.dart';
 import '../games/ludo/ludo_screen.dart';
@@ -188,7 +189,10 @@ class _SetupScreenState extends State<SetupScreen> {
                   backgroundColor: const Color(0xFFFFB300),
                   foregroundColor: Colors.black87,
                 ),
-                onPressed: _start,
+                onPressed: () {
+                  Fx.tap();
+                  _start();
+                },
                 icon: const Icon(Icons.play_arrow_rounded, size: 30),
                 label: const Text('Start game',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
@@ -251,7 +255,8 @@ class _ModePicker extends StatelessWidget {
                 borderRadius: BorderRadius.circular(30),
                 onTap: () => onChanged(m),
                 child: Container(
-                  height: 54,
+                  constraints: const BoxConstraints(minHeight: 54),
+                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 0),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30),
                     gradient: LinearGradient(colors: _modeColors[m]!),
@@ -272,6 +277,7 @@ class _ModePicker extends StatelessWidget {
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

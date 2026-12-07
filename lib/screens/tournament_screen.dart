@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
+import '../core/fx.dart';
 import '../games/ludo/ludo_screen.dart';
 import '../models/player_setup.dart';
 import '../widgets/wood_frame.dart';
@@ -31,6 +32,7 @@ class _TournamentScreenState extends State<TournamentScreen> {
 
   void _enter() {
     if (!appState.spendCoins(fee)) {
+      Fx.error();
       ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Not enough coins (entry is 100)')));
       return;
@@ -68,6 +70,7 @@ class _TournamentScreenState extends State<TournamentScreen> {
         _stage = _Stage.finalRound;
       } else {
         _stage = _Stage.champion;
+        Fx.celebrate();
         appState.addCoins(prize);
         appState.addGems(10);
       }
@@ -83,7 +86,15 @@ class _TournamentScreenState extends State<TournamentScreen> {
       body: TableBackground(
         child: Padding(
           padding: const EdgeInsets.all(20),
-          child: Center(child: _body()),
+          // Scrolls on small screens / big fonts instead of overflowing.
+          child: LayoutBuilder(
+            builder: (context, box) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: box.maxHeight),
+                child: Center(child: _body()),
+              ),
+            ),
+          ),
         ),
       ),
     );

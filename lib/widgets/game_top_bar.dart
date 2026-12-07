@@ -19,9 +19,16 @@ class GameTopBar extends StatelessWidget {
           children: [
             IconButton(
                 icon: const Icon(Icons.arrow_back_ios_new), onPressed: onBack),
-            Text(title,
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
-            const Spacer(),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(title,
+                    maxLines: 1,
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.w900)),
+              ),
+            ),
             IconButton(
               icon: Icon(appState.sound ? Icons.volume_up : Icons.volume_off),
               onPressed: () => appState.setSound(!appState.sound),

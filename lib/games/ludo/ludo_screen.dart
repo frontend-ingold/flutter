@@ -92,8 +92,11 @@ class _LudoScreenState extends State<LudoScreen> {
 
   // --- turn timer ------------------------------------------------------------
 
+  int _lastWarn = 99;
+
   void _startTimer(VoidCallback onExpire) {
     _stopTimer();
+    _lastWarn = 99;
     if (!appState.turnTimer || _botTurn || !_alive) return;
     final start = DateTime.now();
     _timeLeft.value = 1;
@@ -106,6 +109,12 @@ class _LudoScreenState extends State<LudoScreen> {
         onExpire();
       } else {
         _timeLeft.value = f;
+        final left = (f * _turnSeconds).ceil();
+        if (left <= 3 && left != _lastWarn) {
+          _lastWarn = left;
+          Fx.play(Sfx.warn);
+          Fx.tick();
+        }
       }
     });
   }
@@ -129,6 +138,7 @@ class _LudoScreenState extends State<LudoScreen> {
       await _wait(700);
       await _autoRoll();
     } else {
+      Fx.play(Sfx.turn);
       _startTimer(_autoRoll);
     }
   }

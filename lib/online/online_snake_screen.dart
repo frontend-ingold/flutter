@@ -95,7 +95,7 @@ class _OnlineSnakeState extends OnlineGameState<OnlineSnakeScreen> {
             ? '$name climbs a ladder!'
             : '$name got bitten by a snake!',
       );
-      Fx.play(up ? Sfx.home : Sfx.capture);
+      Fx.play(up ? Sfx.ladder : Sfx.snake);
       up ? Fx.bump() : Fx.thud();
       await wait(450);
       if (!alive) return;

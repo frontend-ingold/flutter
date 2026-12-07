@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/ads_service.dart';
 import '../core/app_state.dart';
+import '../core/fx.dart';
 import '../core/purchase_service.dart';
 import '../widgets/wood_frame.dart';
 import 'inventory_screen.dart';
@@ -17,8 +18,10 @@ class ShopScreen extends StatelessWidget {
     final m = ScaffoldMessenger.of(context);
     if (appState.spendGems(gems)) {
       appState.addCoins(coins);
+      Fx.reward();
       m.showSnackBar(SnackBar(content: Text('Got $coins coins')));
     } else {
+      Fx.error();
       m.showSnackBar(const SnackBar(content: Text('Not enough gems')));
     }
   }
@@ -94,6 +97,7 @@ class ShopScreen extends StatelessWidget {
                               return;
                             }
                             if (await AdsService.watchForCoins()) {
+                              Fx.reward();
                               m.showSnackBar(SnackBar(
                                   content: Text(
                                       'Got ${AppState.adReward} coins!')));
@@ -140,8 +144,11 @@ class _ProCard extends StatelessWidget {
     final m = ScaffoldMessenger.of(context);
     final msg = purchases.takeMessage();
     if (msg != null) {
-      WidgetsBinding.instance.addPostFrameCallback(
-          (_) => m.showSnackBar(SnackBar(content: Text(msg))));
+      final good = msg.contains('unlocked') || msg.contains('restored');
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        good ? Fx.celebrate() : Fx.error();
+        m.showSnackBar(SnackBar(content: Text(msg)));
+      });
     }
     final pro = appState.isPro;
     return Container(

@@ -33,44 +33,54 @@ class _ProfileTabState extends State<ProfileTab> {
       context: context,
       backgroundColor: const Color(0xFF1B1538),
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (c) => Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('Choose your avatar',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 14,
-              runSpacing: 14,
-              children: [
-                for (var i = 0; i < avatarEmojis.length; i++)
-                  GestureDetector(
-                    onTap: () {
-                      appState.setAvatar(i);
-                      Navigator.pop(c);
-                    },
-                    child: Container(
-                      width: 64,
-                      height: 64,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: const Color(0xFF2A2250),
-                        border: Border.all(
-                          color: i == appState.avatar ? Colors.amber : Colors.white12,
-                          width: 3,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (c) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Choose your avatar',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 14,
+                runSpacing: 14,
+                children: [
+                  for (var i = 0; i < avatarEmojis.length; i++)
+                    GestureDetector(
+                      onTap: () {
+                        appState.setAvatar(i);
+                        Navigator.pop(c);
+                      },
+                      child: Container(
+                        width: 64,
+                        height: 64,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0xFF2A2250),
+                          border: Border.all(
+                            color: i == appState.avatar
+                                ? Colors.amber
+                                : Colors.white12,
+                            width: 3,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          avatarEmojis[i],
+                          style: const TextStyle(fontSize: 32),
                         ),
                       ),
-                      alignment: Alignment.center,
-                      child: Text(avatarEmojis[i], style: const TextStyle(fontSize: 32)),
                     ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
-          ],
+                ],
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
         ),
       ),
     );
@@ -83,8 +93,10 @@ class _ProfileTabState extends State<ProfileTab> {
       builder: (context, _) => ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         children: [
-          const Text('Profile',
-              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
+          const Text(
+            'Profile',
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
+          ),
           const SizedBox(height: 20),
           Center(
             child: GestureDetector(
@@ -101,13 +113,16 @@ class _ProfileTabState extends State<ProfileTab> {
                       border: Border.all(color: Colors.amber, width: 5),
                       boxShadow: [
                         BoxShadow(
-                            color: Colors.amber.withValues(alpha: .45),
-                            blurRadius: 24),
+                          color: Colors.amber.withValues(alpha: .45),
+                          blurRadius: 24,
+                        ),
                       ],
                     ),
                     alignment: Alignment.center,
-                    child: Text(appState.avatarEmoji,
-                        style: const TextStyle(fontSize: 62)),
+                    child: Text(
+                      appState.avatarEmoji,
+                      style: const TextStyle(fontSize: 62),
+                    ),
                   ),
                   if (appState.isPro)
                     const Positioned(
@@ -141,23 +156,28 @@ class _ProfileTabState extends State<ProfileTab> {
             decoration: InputDecoration(
               labelText: 'Your name',
               prefixIcon: const Icon(Icons.badge_outlined),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
             ),
           ),
           if (AuthService.providerLabel != null) ...[
             const SizedBox(height: 8),
             Text(
-                'Signed in with ${AuthService.providerLabel}'
-                '${AuthService.email != null ? ' (${AuthService.email})' : ''}',
-                style: const TextStyle(color: Colors.white60, fontSize: 12)),
+              'Signed in with ${AuthService.providerLabel}'
+              '${AuthService.email != null ? ' (${AuthService.email})' : ''}',
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
+            ),
           ],
           const SizedBox(height: 12),
           const _RankCard(),
           const SizedBox(height: 12),
           const _LevelCard(),
           const SizedBox(height: 16),
-          const Text('Your stats',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+          const Text(
+            'Your stats',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          ),
           const SizedBox(height: 12),
           _StatCard(
             title: 'Ludo',
@@ -199,15 +219,19 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final rate = played == 0 ? 0 : (won * 100 / played).round();
     Widget stat(String label, String value) => Expanded(
-          child: Column(
-            children: [
-              Text(value,
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
-              Text(label,
-                  style: const TextStyle(color: Colors.white60, fontSize: 12)),
-            ],
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
           ),
-        );
+          Text(
+            label,
+            style: const TextStyle(color: Colors.white60, fontSize: 12),
+          ),
+        ],
+      ),
+    );
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -221,8 +245,13 @@ class _StatCard extends StatelessWidget {
             children: [
               Icon(icon, color: color),
               const SizedBox(width: 8),
-              Text(title,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -253,38 +282,54 @@ class _RankCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(colors: [
-          t.color.withValues(alpha: .30),
-          Colors.white.withValues(alpha: .05),
-        ]),
+        gradient: LinearGradient(
+          colors: [
+            t.color.withValues(alpha: .30),
+            Colors.white.withValues(alpha: .05),
+          ],
+        ),
         border: Border.all(color: t.color, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            Text(t.emoji, style: const TextStyle(fontSize: 40)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('RANK',
+          Row(
+            children: [
+              Text(t.emoji, style: const TextStyle(fontSize: 40)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'RANK',
                       style: TextStyle(
-                          fontSize: 11,
-                          letterSpacing: 3,
-                          color: Colors.white60,
-                          fontWeight: FontWeight.w700)),
-                  Text(t.name,
+                        fontSize: 11,
+                        letterSpacing: 3,
+                        color: Colors.white60,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      t.name,
                       style: const TextStyle(
-                          fontSize: 24, fontWeight: FontWeight.w900)),
-                ],
+                        fontSize: 24,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Text('$rp RP',
+              Text(
+                '$rp RP',
                 style: TextStyle(
-                    fontSize: 22, fontWeight: FontWeight.w900, color: t.color)),
-          ]),
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                  color: t.color,
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
@@ -297,25 +342,28 @@ class _RankCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-              next == null
-                  ? 'Top rank reached!'
-                  : '${next.minRp - rp} RP to ${next.name} ${next.emoji}',
-              style: const TextStyle(color: Colors.white60, fontSize: 12)),
+            next == null
+                ? 'Top rank reached!'
+                : '${next.minRp - rp} RP to ${next.name} ${next.emoji}',
+            style: const TextStyle(color: Colors.white60, fontSize: 12),
+          ),
           const SizedBox(height: 10),
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => const LeaderboardScreen())),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const LeaderboardScreen()),
+              ),
               icon: const Icon(Icons.leaderboard),
               label: const Text('Leaderboard'),
             ),
           ),
           const SizedBox(height: 6),
           Text(
-              'Season ends in ${seasonDaysLeft(DateTime.now())} days  •  '
-              'Win +20 RP (online +30)  •  Loss -8 (online -15)',
-              style: const TextStyle(color: Colors.white38, fontSize: 11)),
+            'Season ends in ${seasonDaysLeft(DateTime.now())} days  •  '
+            'Win +20 RP (online +30)  •  Loss -8 (online -15)',
+            style: const TextStyle(color: Colors.white38, fontSize: 11),
+          ),
         ],
       ),
     );
@@ -341,16 +389,22 @@ class _LevelCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            const Text('🌟', style: TextStyle(fontSize: 28)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text('Level $lv',
+          Row(
+            children: [
+              const Text('🌟', style: TextStyle(fontSize: 28)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Level $lv',
                   style: const TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.w900)),
-            ),
-            Text('$xp XP', style: const TextStyle(color: Colors.white70)),
-          ]),
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ),
+              Text('$xp XP', style: const TextStyle(color: Colors.white70)),
+            ],
+          ),
           const SizedBox(height: 10),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
@@ -362,8 +416,10 @@ class _LevelCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text('${b - xp} XP to level ${lv + 1}  •  each level pays coins',
-              style: const TextStyle(color: Colors.white60, fontSize: 12)),
+          Text(
+            '${b - xp} XP to level ${lv + 1}  •  each level pays coins',
+            style: const TextStyle(color: Colors.white60, fontSize: 12),
+          ),
         ],
       ),
     );

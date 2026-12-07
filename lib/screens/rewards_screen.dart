@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
+import '../core/fx.dart';
 import '../core/progress.dart';
 import '../widgets/wood_frame.dart';
 import 'rewards.dart';
@@ -96,9 +97,11 @@ class _DailyTab extends StatelessWidget {
                       ? () {
                           final r = appState.claimStreak();
                           if (r != null) {
+                            Fx.reward();
                             _snack(context,
                                 '+${r.coins} coins${r.gems > 0 ? ' +${r.gems} gems' : ''}');
                             for (final n in appState.takeNotes()) {
+                              Fx.celebrate();
                               _snack(context, n);
                             }
                           }
@@ -110,6 +113,26 @@ class _DailyTab extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          color: const Color(0xFF0E2A66),
+          child: ListTile(
+            leading: const Icon(Icons.casino, color: Colors.amber, size: 34),
+            title: const Text('Daily spin',
+                style: TextStyle(fontWeight: FontWeight.w900)),
+            subtitle:
+                Text(appState.canSpin ? 'Ready!' : 'Come back tomorrow'),
+            trailing: FilledButton(
+              onPressed: appState.canSpin
+                  ? () {
+                      Fx.tap();
+                      showDailySpin(context);
+                    }
+                  : null,
+              child: const Text('Spin'),
+            ),
           ),
         ),
         const SizedBox(height: 16),
@@ -220,7 +243,10 @@ class _MissionTile extends StatelessWidget {
                     onPressed: done
                         ? () {
                             final msg = appState.claimMission(m);
-                            if (msg != null) _snack(context, msg);
+                            if (msg != null) {
+                              Fx.reward();
+                              _snack(context, msg);
+                            }
                           }
                         : null,
                     child: const Text('Claim'),
@@ -368,5 +394,5 @@ Future<void> showStartupPopups(BuildContext context) async {
       ),
     ),
   );
-  if (claim == true) appState.claimStreak();
+  if (claim == true && appState.claimStreak() != null) Fx.reward();
 }
