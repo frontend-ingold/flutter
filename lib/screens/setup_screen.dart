@@ -116,6 +116,24 @@ class _SetupScreenState extends State<SetupScreen> {
               selected: {_count},
               onSelectionChanged: (s) => setState(() => _count = s.first),
             ),
+            if (_vsComputer && widget.kind == GameKind.ludo) ...[
+              const SizedBox(height: 22),
+              const Text('Bot difficulty',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 12),
+              ListenableBuilder(
+                listenable: appState,
+                builder: (context, _) => SegmentedButton<int>(
+                  segments: const [
+                    ButtonSegment(value: 0, label: Text('Easy')),
+                    ButtonSegment(value: 1, label: Text('Normal')),
+                    ButtonSegment(value: 2, label: Text('Hard')),
+                  ],
+                  selected: {appState.botLevel},
+                  onSelectionChanged: (s) => appState.setBotLevel(s.first),
+                ),
+              ),
+            ],
             const SizedBox(height: 26),
             const Text('Players',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),

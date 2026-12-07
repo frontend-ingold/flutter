@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
+import '../core/invite.dart';
+import '../core/reminder_service.dart';
 import 'how_to_play_screen.dart';
 
 class SettingsTab extends StatelessWidget {
@@ -36,6 +38,17 @@ class SettingsTab extends StatelessWidget {
             ),
             const Divider(height: 1),
             SwitchListTile(
+              secondary: const Icon(Icons.notifications_outlined),
+              title: const Text('Daily reminder'),
+              subtitle: const Text('A reminder about your daily reward'),
+              value: appState.reminders,
+              onChanged: (v) {
+                appState.setReminders(v);
+                ReminderService.sync();
+              },
+            ),
+            const Divider(height: 1),
+            SwitchListTile(
               secondary: const Icon(Icons.vibration),
               title: const Text('Vibration'),
               value: appState.vibration,
@@ -44,6 +57,14 @@ class SettingsTab extends StatelessWidget {
           ]),
           const SizedBox(height: 14),
           _Section(children: [
+            ListTile(
+              leading: const Icon(Icons.group_add_outlined),
+              title: const Text('Invite friends'),
+              subtitle: const Text('Share the game on WhatsApp and more'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: shareApp,
+            ),
+            const Divider(height: 1),
             ListTile(
               leading: const Icon(Icons.menu_book_outlined),
               title: const Text('How to play'),

@@ -8,6 +8,7 @@ import '../online/lobby_screen.dart';
 import 'how_to_play_screen.dart';
 import 'inventory_screen.dart';
 import 'rewards.dart';
+import 'rewards_screen.dart';
 import 'setup_screen.dart';
 import 'shop_screen.dart';
 import 'tournament_screen.dart';
@@ -117,6 +118,20 @@ class HomeTab extends StatelessWidget {
                       color: appState.canSpin ? Colors.amber : Colors.white54,
                     ),
                     onPressed: () => showDailySpin(context),
+                  ),
+                  IconButton(
+                    tooltip: 'Rewards',
+                    icon: Badge(
+                      isLabelVisible: appState.hasRewardWaiting,
+                      smallSize: 10,
+                      child: Icon(
+                        Icons.card_giftcard,
+                        color: appState.hasRewardWaiting
+                            ? Colors.amber
+                            : Colors.white54,
+                      ),
+                    ),
+                    onPressed: () => _push(context, const RewardsScreen()),
                   ),
                 ],
               ),

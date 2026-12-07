@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
 import '../core/auth_service.dart';
+import 'leaderboard_screen.dart';
+import '../core/progress.dart';
 import '../core/rank.dart';
 
 class ProfileTab extends StatefulWidget {
@@ -151,6 +153,8 @@ class _ProfileTabState extends State<ProfileTab> {
           ],
           const SizedBox(height: 12),
           const _RankCard(),
+          const SizedBox(height: 12),
+          const _LevelCard(),
           const SizedBox(height: 16),
           const Text('Your stats',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
@@ -297,9 +301,69 @@ class _RankCard extends StatelessWidget {
                   ? 'Top rank reached!'
                   : '${next.minRp - rp} RP to ${next.name} ${next.emoji}',
               style: const TextStyle(color: Colors.white60, fontSize: 12)),
-          const SizedBox(height: 4),
-          const Text('Win: +20 RP (online +30)  •  Loss: -8 RP (online -15)',
-              style: TextStyle(color: Colors.white38, fontSize: 11)),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => const LeaderboardScreen())),
+              icon: const Icon(Icons.leaderboard),
+              label: const Text('Leaderboard'),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+              'Season ends in ${seasonDaysLeft(DateTime.now())} days  •  '
+              'Win +20 RP (online +30)  •  Loss -8 (online -15)',
+              style: const TextStyle(color: Colors.white38, fontSize: 11)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Player level and XP progress.
+class _LevelCard extends StatelessWidget {
+  const _LevelCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final xp = appState.xp;
+    final lv = levelFor(xp);
+    final a = xpForLevel(lv), b = xpForLevel(lv + 1);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: Colors.white.withValues(alpha: .06),
+        border: Border.all(color: Colors.lightBlueAccent.withValues(alpha: .6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            const Text('🌟', style: TextStyle(fontSize: 28)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text('Level $lv',
+                  style: const TextStyle(
+                      fontSize: 20, fontWeight: FontWeight.w900)),
+            ),
+            Text('$xp XP', style: const TextStyle(color: Colors.white70)),
+          ]),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(
+              value: ((xp - a) / (b - a)).clamp(0.0, 1.0).toDouble(),
+              minHeight: 10,
+              color: Colors.lightBlueAccent,
+              backgroundColor: Colors.white12,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text('${b - xp} XP to level ${lv + 1}  •  each level pays coins',
+              style: const TextStyle(color: Colors.white60, fontSize: 12)),
         ],
       ),
     );

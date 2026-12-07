@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
+import '../../core/progress.dart';
 import '../../core/fx.dart';
 import '../../core/palette.dart';
 import '../../models/player_setup.dart';
@@ -196,7 +197,8 @@ class _LudoScreenState extends State<LudoScreen> {
     if (_botTurn) {
       await _wait(450);
       if (!_alive) return;
-      await _doMove(chooseBotMove(_game, moves, d), d);
+      await _doMove(
+          chooseBotMove(_game, moves, d, level: appState.botLevel), d);
     } else if (moves.length == 1 || allSame) {
       await _wait(250);
       if (!_alive) return;
@@ -215,6 +217,7 @@ class _LudoScreenState extends State<LudoScreen> {
   }
 
   Future<void> _doMove(int tokenIdx, int d) async {
+    final humanMove = !_botTurn; // only people's moves count for missions
     _stopTimer();
     setState(() {
       _busy = true;
@@ -231,6 +234,8 @@ class _LudoScreenState extends State<LudoScreen> {
     }
     final out = _game.finishMove(tokenIdx, d);
     var pause = 250;
+    if (humanMove && out.captured) appState.track(Ev.capture);
+    if (humanMove && out.reachedHome) appState.track(Ev.home);
     if (out.captured) {
       Fx.play(Sfx.capture);
       Fx.thud();

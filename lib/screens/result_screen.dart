@@ -207,6 +207,14 @@ class RankChangeCard extends StatelessWidget {
                   ? '${c.after} RP  •  top rank'
                   : '${c.after} / ${next.minRp} RP to ${next.name}',
               style: const TextStyle(color: Colors.white60, fontSize: 12)),
+          for (final n in c.notes)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(n,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w800, color: Colors.amber)),
+            ),
         ],
       ),
     );

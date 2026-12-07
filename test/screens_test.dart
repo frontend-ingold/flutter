@@ -2,6 +2,7 @@ import 'dart:ui' show Size;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show SizedBox;
+import 'package:ludo_snake/core/app_state.dart';
 import 'package:ludo_snake/main.dart';
 import 'package:ludo_snake/widgets/dice_view.dart';
 import 'package:ludo_snake/widgets/turn_ring.dart';
@@ -9,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _bootToHome(WidgetTester tester) async {
   SharedPreferences.setMockInitialValues({'loggedIn': true, 'tutorialSeen': true});
+  appState.autoPopups = false;
   tester.view.physicalSize = const Size(900, 2200);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);

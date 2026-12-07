@@ -256,8 +256,13 @@ class LudoGame {
 
 final _botRng = Random();
 
-/// Picks a sensible token for the bot among [moves].
-int chooseBotMove(LudoGame g, List<int> moves, int d) {
+/// Picks a token for the bot among [moves].
+/// [level]: 0 easy (often random), 1 normal, 2 hard (sharper, no luck).
+int chooseBotMove(LudoGame g, List<int> moves, int d, {int level = 1}) {
+  if (level == 0 && moves.length > 1 && _botRng.nextDouble() < .55) {
+    return moves[_botRng.nextInt(moves.length)];
+  }
+  final hard = level >= 2;
   var best = moves.first;
   var bestScore = double.negativeInfinity;
   final me = g.current;
@@ -279,17 +284,17 @@ int chooseBotMove(LudoGame g, List<int> moves, int d) {
         for (final pl in g.active) {
           if (pl == me) continue;
           for (final q in g.tokens[pl]) {
-            if (g.ringIndex(pl, q) == ri) score += 80 + q * 0.5;
+            if (g.ringIndex(pl, q) == ri) score += (hard ? 110 : 80) + q * 0.5;
           }
         }
       }
-      if (g.inDanger(ri, me)) score -= 20;
+      if (g.inDanger(ri, me)) score -= hard ? 35 : 20;
     }
     // Reward escaping a currently dangerous cell.
     final cur = g.ringIndex(me, p);
-    if (cur != null && g.inDanger(cur, me)) score += 30;
+    if (cur != null && g.inDanger(cur, me)) score += hard ? 45 : 30;
 
-    score += _botRng.nextDouble() * 0.5; // tie-break
+    score += _botRng.nextDouble() * (hard ? 0.05 : 0.5); // tie-break
     if (score > bestScore) {
       bestScore = score;
       best = i;

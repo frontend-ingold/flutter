@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
 import '../core/bot_profiles.dart';
+import '../core/invite.dart';
 import '../core/palette.dart';
 import '../widgets/avatar_view.dart';
 import '../widgets/pawn.dart';
@@ -614,9 +615,23 @@ class _RoomScreenState extends State<RoomScreen> {
                           ),
                         ),
                       ),
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        height: 48,
+                        child: FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFF25D366),
+                              foregroundColor: Colors.white),
+                          onPressed: () =>
+                              shareRoomInvite(widget.code, onlineGameTitle(r.game)),
+                          icon: const Icon(Icons.share),
+                          label: const Text('Invite friends (WhatsApp...)',
+                              style: TextStyle(fontWeight: FontWeight.w800)),
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       const Text(
-                        'Tap the code to copy it, then send it to your friends',
+                        'Tap the code to copy it, or invite friends directly',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white54, fontSize: 12),
                       ),

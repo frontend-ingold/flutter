@@ -3,6 +3,7 @@ import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../online/online_service.dart';
+import 'cloud_service.dart';
 
 enum SocialProvider { google, facebook }
 
@@ -82,6 +83,7 @@ class AuthService {
       } else {
         cred = await _auth.signInWithCredential(credential);
       }
+      await CloudService.pull(); // bring this account's cloud save, if any
       return SignInResult.ok(cred.user?.displayName ?? '');
     } on GoogleSignInException catch (e) {
       return e.code == GoogleSignInExceptionCode.canceled

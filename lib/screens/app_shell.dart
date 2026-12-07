@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/invite.dart';
+import '../core/reminder_service.dart';
 import '../widgets/wood_frame.dart';
+import '../core/app_state.dart';
 import 'home_tab.dart';
 import 'profile_tab.dart';
+import 'rewards_screen.dart';
 import 'settings_tab.dart';
 import 'tutorial_screen.dart';
 
@@ -21,8 +25,18 @@ class _AppShellState extends State<AppShell> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) maybeShowWelcome(context);
+      _startup();
     });
+  }
+
+  Future<void> _startup() async {
+    if (!mounted) return;
+    await maybeShowWelcome(context);
+    if (mounted) await showStartupPopups(context);
+    if (mounted && appState.autoPopups) {
+      await ReminderService.sync();
+      await maybeAskForReview();
+    }
   }
 
   @override

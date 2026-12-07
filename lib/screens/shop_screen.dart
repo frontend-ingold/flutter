@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/ads_service.dart';
 import '../core/app_state.dart';
 import '../core/purchase_service.dart';
 import '../widgets/wood_frame.dart';
@@ -71,6 +72,38 @@ class ShopScreen extends StatelessWidget {
               const Text('Free',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
               const SizedBox(height: 10),
+              Card(
+                color: const Color(0xFF0E2A66),
+                child: ListTile(
+                  leading: const Icon(Icons.play_circle_fill,
+                      color: Colors.greenAccent, size: 34),
+                  title: Text('Watch an ad: +${AppState.adReward} coins',
+                      style: const TextStyle(fontWeight: FontWeight.w900)),
+                  subtitle: Text(appState.adsLeftToday > 0
+                      ? '${appState.adsLeftToday} left today'
+                      : 'Come back tomorrow'),
+                  trailing: FilledButton(
+                    onPressed: appState.adsLeftToday > 0
+                        ? () async {
+                            final m = ScaffoldMessenger.of(context);
+                            if (!AdsService.ready) {
+                              AdsService.start();
+                              m.showSnackBar(const SnackBar(
+                                  content: Text(
+                                      'No ad available right now. Try again in a moment.')));
+                              return;
+                            }
+                            if (await AdsService.watchForCoins()) {
+                              m.showSnackBar(SnackBar(
+                                  content: Text(
+                                      'Got ${AppState.adReward} coins!')));
+                            }
+                          }
+                        : null,
+                    child: const Text('Watch'),
+                  ),
+                ),
+              ),
               Card(
                 color: const Color(0xFF0E2A66),
                 child: ListTile(

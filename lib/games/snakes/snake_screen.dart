@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
+import '../../core/progress.dart';
 import '../../core/fx.dart';
 import '../../core/palette.dart';
 import '../../models/player_setup.dart';
@@ -178,6 +179,7 @@ class _SnakeScreenState extends State<SnakeScreen> {
       }
       if (r.kind != JumpKind.none) {
         final up = r.kind == JumpKind.ladder;
+        if (up && !widget.players[r.player].isBot) appState.track(Ev.ladder);
         setState(() => _status = up ? '$who climbs a ladder!' : '$who got bitten by a snake!');
         Fx.play(up ? Sfx.home : Sfx.capture);
         up ? Fx.bump() : Fx.thud();

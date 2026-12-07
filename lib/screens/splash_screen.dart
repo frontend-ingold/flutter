@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_state.dart';
 import '../core/fx.dart';
+import '../core/ads_service.dart';
+import '../core/cloud_service.dart';
 import '../core/palette.dart';
 import '../core/purchase_service.dart';
 import '../widgets/pawn.dart';
@@ -36,7 +38,11 @@ class _SplashScreenState extends State<SplashScreen>
     unawaited(Fx.init());
     // Store connection is also non-blocking; Pro status loads from storage.
     final loaded = appState.load();
-    unawaited(loaded.then((_) => purchases.init()));
+    unawaited(loaded.then((_) {
+      purchases.init();
+      CloudService.start();
+      AdsService.start();
+    }));
     await Future.wait([
       loaded,
       Future<void>.delayed(const Duration(milliseconds: 2900)),

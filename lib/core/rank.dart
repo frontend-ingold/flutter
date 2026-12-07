@@ -49,6 +49,7 @@ class RankChange {
     required this.before,
     required this.after,
     this.gems = 0,
+    this.notes = const [],
   });
 
   final int delta;
@@ -56,6 +57,9 @@ class RankChange {
 
   /// Gems awarded for reaching a tier for the first time.
   final int gems;
+
+  /// Level-ups and achievements earned by this match.
+  final List<String> notes;
 
   RankTier get tierBefore => tierFor(before);
   RankTier get tierAfter => tierFor(after);

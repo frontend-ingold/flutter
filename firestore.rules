@@ -13,6 +13,39 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/rooms/$(code)).data;
     }
 
+    // Cloud save: a player's own progress, only for signed-in accounts
+    // (Google / Facebook), so it can follow them to a new phone.
+    match /saves/{uid} {
+      allow read, write: if signedIn()
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    // Public rank leaderboard. Honor-based (no server can verify a game was
+    // played on the Spark plan): rules only slow cheating by capping how fast
+    // rank points can rise (30 per minute since the last update).
+    function validEntry(d) {
+      return d.keys().hasOnly(['name', 'avatar', 'rankPoints', 'level', 'season', 'updatedAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 12
+        && d.avatar is string && d.avatar.size() <= 8
+        && d.rankPoints is int && d.rankPoints >= 0 && d.rankPoints <= 100000
+        && d.level is int && d.level >= 1 && d.level <= 1000
+        && d.season is string && d.season.size() <= 7
+        && d.updatedAt == request.time;
+    }
+
+    match /leaderboard/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == uid
+        && validEntry(request.resource.data)
+        && request.resource.data.rankPoints <= 3000;
+      allow update: if signedIn() && request.auth.uid == uid
+        && validEntry(request.resource.data)
+        && (request.resource.data.rankPoints <= resource.data.rankPoints
+            || request.resource.data.rankPoints <= resource.data.rankPoints + 30
+               + 30 * ((request.time.toMillis() - resource.data.updatedAt.toMillis()) / 60000));
+    }
+
     match /rooms/{code} {
       // Anyone signed in can open a room if they know its code.
       allow get: if signedIn();
